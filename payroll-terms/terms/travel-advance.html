@@ -20,9 +20,22 @@
 <link rel="stylesheet" href="../terms.css">
 </head>
 <body id="page-top">
+<div class="grainwrap" aria-hidden="true"><div class="grain"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="bbgrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#bbgrain)"></rect></svg></div></div>
+<header class="topbar"><div class="tb-in">
+  <a class="tb-logo navlink" href="https://thebackbone.ca/"><img src="../images/the-backbone-logo-mark.png" alt="" width="34" height="33"><span class="wordmark">the<span style="color:#AEB89C">backbone</span>.ca</span></a>
+  <button class="tb-menu" type="button" aria-expanded="false" aria-controls="tbnav"><svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#F6EDD7" stroke-width="1.5"><path d="M0 1h22M0 7h22M0 13h22"/></svg>Menu</button>
+  <nav class="tb-nav" id="tbnav" aria-label="Main">
+    <div class="navdrop"><a class="navlink" href="https://thebackbone.ca/index.html#who">Who we help ▾</a><div class="navmenu"><div class="navmenu-in"><a href="https://thebackbone.ca/visual-artists.html">Visual artists &amp; illustrators</a><a href="https://thebackbone.ca/musicians.html">Performers &amp; musicians</a><a href="https://thebackbone.ca/designers-photographers.html">Designers &amp; photographers</a><a href="https://thebackbone.ca/studios.html">Small studios &amp; agencies</a><a href="https://thebackbone.ca/nonprofits.html">Nonprofits &amp; community groups</a></div></div></div>
+    <a class="navlink" href="https://thebackbone.ca/index.html">Services</a>
+    <a class="navlink" href="https://thebackbone.ca/index.html">Pricing</a>
+    <a class="navlink" href="https://thebackbone.ca/workshops.html">Workshops</a>
+    <a class="navlink cur" href="https://thebackbone.ca/free-tools.html" aria-current="page">Free tools</a>
+    <a class="navlink" href="https://thebackbone.ca/index.html">About</a>
+    <a class="tb-cta" href="https://calendly.com/alearce-thebackbone/30min" target="_blank" rel="noopener">Book a call</a>
+  </nav>
+</div></header>
 <header class="band hero"><div class="wrap">
-  <a class="logo" href="https://thebackbone.ca"><img src="../images/the-backbone-logo-paper.png" alt="The Backbone" width="1200" height="398"></a>
-  <nav class="crumbs mono" aria-label="Breadcrumb"><a href="../index.html">Canadian payroll terms</a> / <a href="index.html">All terms</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Canadian payroll terms</a> / <a href="index.html">All terms</a></nav>
   <p class="eyebrow">Tax and remittances</p>
   <h1>Travel advance</h1>
 </div></header>
@@ -70,5 +83,6 @@
   </footer>
 </div>
 <img class="hills" src="../images/brand-hills.png" alt="" width="1920" height="663"></section>
+<script>{const m=document.querySelector('.tb-menu'),n=document.getElementById('tbnav');m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)}}</script>
 </body>
 </html>
