@@ -132,6 +132,17 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 .word{position:relative;isolation:isolate;display:inline-block;line-height:1;transition:color .4s ease}
 @keyframes bb-rise1{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}@keyframes bb-rise2{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}@keyframes bb-rise3{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}@keyframes bb-rise4{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}
 @media (max-width:760px){.np-word{font-size:inherit !important}}
+.pm-wrap{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:22px;align-items:stretch}
+.pm-map{position:relative;min-height:380px;border:1.5px solid #364523;outline:1px solid rgba(54,69,35,.4);outline-offset:4px;border-radius:6px;overflow:hidden}
+.pm-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid #272726;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(39,39,38,.25);transition:transform .2s ease}
+.pm-pin:hover,.pm-pin:focus-visible{transform:translate(-50%,-50%) scale(1.12);outline:none}
+.pm-card{display:flex;flex-direction:column;background:#364523;color:#F6EDD7;border-radius:6px;padding:24px}
+.pm-card .pm-title{margin:10px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-variation-settings:'opsz' 14;font-size:24px;line-height:1.1}
+.pm-card .pm-stat{margin:16px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1.05;color:#F29F1C}
+.pm-card p[style*='#AD6A46']{color:#F29F1C !important}.pm-card p[style*='#70501C']{color:#AEB89C !important}
+.pm-nav{width:42px;height:42px;border:1px solid rgba(246,237,215,.5);background:transparent;color:#F6EDD7;font-size:18px;cursor:pointer;border-radius:4px}
+.pm-nav:hover{background:#F29F1C;color:#272726;border-color:#F29F1C}
+@media (max-width:760px){.pm-wrap{grid-template-columns:1fr}.pm-map{min-height:280px}}
 </style>
 
 <script src="runtime.js"></script>
@@ -203,6 +214,51 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 32px"><strong style="flex: 1 1 240px; font-size: 20px; font-weight: 600">Final reports</strong><span style="flex: 2 1 320px; font-size: 16px; color: #272726">Budget vs actual and the completion report your funder asks for.</span></div>
 </li></ol>
 </div></div>
+</section>
+
+
+<section id="project-map" style="background: #F6EDD7; color: #272726">
+<div style="max-width: 1100px; margin: 0 auto; padding: 24px 24px 96px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #70501C">Add-on</p>
+<h2 style="margin: 12px 0 0; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; max-width: 780px">Show funders <span style="color: #AD6A46">where the work happened.</span></h2>
+<p style="margin: 18px 0 0; font-size: 18px; max-width: 640px">We turn your sites, photos and results into an interactive project map for your final report. Funders see the impact, not just the spreadsheet. Tap a site to try it.</p>
+<div class="pm-wrap">
+<div class="pm-map"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" aria-hidden="true">
+<rect width="600" height="400" fill="#E9DFC4"></rect>
+<g fill="none" stroke="#AEB89C" stroke-width="1" opacity=".75">
+<path d="M-10 70 C80 40 160 90 250 60 S430 20 610 55"></path><path d="M-10 100 C90 70 170 120 260 92 S440 52 610 88"></path>
+<path d="M-10 300 C70 280 150 320 240 300 S420 270 610 300"></path><path d="M-10 330 C90 312 170 350 260 330 S430 300 610 332"></path>
+<path d="M420 140 C470 120 540 150 560 200 S520 280 470 270 S400 210 420 140Z"></path><path d="M440 160 C475 148 525 170 538 205 S510 258 474 250 S425 205 440 160Z"></path>
+<path d="M60 140 C100 120 150 140 150 180 S110 230 80 220 S40 170 60 140Z"></path>
+</g>
+<path d="M-10 230 C60 210 110 250 170 235 C230 220 260 180 320 190 C380 200 410 245 480 240 C540 236 570 215 610 220 L610 262 C570 258 540 280 480 284 C405 290 380 244 320 236 C262 228 236 268 170 280 C108 292 60 254 -10 272Z" fill="#AEB89C"></path>
+<path d="M-10 245 C60 228 110 266 170 252 C232 238 262 200 320 210 C380 220 410 262 480 260 C540 258 570 238 610 242" fill="none" stroke="#F6EDD7" stroke-width="1.5" stroke-dasharray="4 6" opacity=".9"></path>
+<g fill="#364523" opacity=".85">
+<path d="M70 120 l6 14 h-12z"></path><path d="M84 112 l7 16 h-14z"></path><path d="M98 124 l6 13 h-12z"></path>
+<path d="M470 120 l6 14 h-12z"></path><path d="M486 110 l7 16 h-14z"></path><path d="M500 122 l6 13 h-12z"></path>
+<path d="M250 330 l6 14 h-12z"></path><path d="M266 322 l7 16 h-14z"></path>
+</g>
+<path d="M120 300 C180 290 220 260 300 270 C360 278 400 310 470 330" fill="none" stroke="#70501C" stroke-width="1.5" stroke-dasharray="2 5"></path>
+<g transform="translate(500 62)" fill="none" stroke="#364523" stroke-width="1.2"><circle r="14"></circle><path d="M0 -10 L4 4 L0 1 L-4 4Z" fill="#364523"></path></g>
+<text x="496" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="#364523">N</text>
+</svg><span style="position: absolute; left: 14px; bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #70501C; background: rgba(233,223,196,.85); padding: 3px 6px">Sample project map</span><button type="button" class="pm-pin" aria-label="Site 1" style="left: 8%; top: 18%; background: #F29F1C; color: #272726">1</button><button type="button" class="pm-pin" aria-label="Site 2" style="left: 31%; top: 52%; background: #F6EDD7; color: #272726">2</button><button type="button" class="pm-pin" aria-label="Site 3" style="left: 55%; top: 36%; background: #F6EDD7; color: #272726">3</button><button type="button" class="pm-pin" aria-label="Site 4" style="left: 80%; top: 43%; background: #F6EDD7; color: #272726">4</button><button type="button" class="pm-pin" aria-label="Site 5" style="left: 70%; top: 78%; background: #F6EDD7; color: #272726">5</button></div>
+<div class="pm-card">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #AD6A46">Site 1 of 5</p>
+<p class="pm-title">Riverbank planting</p>
+<p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #70501C">April 2026</p>
+<p class="pm-stat">120 native shrubs</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">Volunteers restored 300 metres of riverbank with native willow and dogwood.</p>
+<div style="margin-top: auto; padding-top: 18px; display: flex; gap: 10px">
+<button type="button" class="pm-nav" aria-label="Previous site">←</button>
+<button type="button" class="pm-nav" aria-label="Next site">→</button>
+</div>
+</div>
+</div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: baseline">
+<p style="margin: 0; font-size: 17px"><strong>Project map add-on: $450 CAD</strong> per report. Works with any package.</p>
+<p style="margin: 0; font-size: 15px; color: #70501C">Custom built in your brand colours. No ArcGIS or software licence needed. Your map uses your real sites, photos and numbers.</p>
+</div>
+</div>
 </section>
 
 
@@ -393,6 +449,17 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 .word{position:relative;isolation:isolate;display:inline-block;line-height:1;transition:color .4s ease}
 @keyframes bb-rise1{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}@keyframes bb-rise2{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}@keyframes bb-rise3{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}@keyframes bb-rise4{0%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:translateY(0)}}
 @media (max-width:760px){.np-word{font-size:inherit !important}}
+.pm-wrap{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:22px;align-items:stretch}
+.pm-map{position:relative;min-height:380px;border:1.5px solid #364523;outline:1px solid rgba(54,69,35,.4);outline-offset:4px;border-radius:6px;overflow:hidden}
+.pm-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid #272726;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(39,39,38,.25);transition:transform .2s ease}
+.pm-pin:hover,.pm-pin:focus-visible{transform:translate(-50%,-50%) scale(1.12);outline:none}
+.pm-card{display:flex;flex-direction:column;background:#364523;color:#F6EDD7;border-radius:6px;padding:24px}
+.pm-card .pm-title{margin:10px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-variation-settings:'opsz' 14;font-size:24px;line-height:1.1}
+.pm-card .pm-stat{margin:16px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1.05;color:#F29F1C}
+.pm-card p[style*='#AD6A46']{color:#F29F1C !important}.pm-card p[style*='#70501C']{color:#AEB89C !important}
+.pm-nav{width:42px;height:42px;border:1px solid rgba(246,237,215,.5);background:transparent;color:#F6EDD7;font-size:18px;cursor:pointer;border-radius:4px}
+.pm-nav:hover{background:#F29F1C;color:#272726;border-color:#F29F1C}
+@media (max-width:760px){.pm-wrap{grid-template-columns:1fr}.pm-map{min-height:280px}}
 </style>
 </helmet>
 
@@ -479,6 +546,51 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 </div></div>
 </section>
 
+<!-- PROJECT MAP (cream) -->
+<section id="project-map" style="background: #F6EDD7; color: #272726">
+<div style="max-width: 1100px; margin: 0 auto; padding: 24px 24px 96px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #70501C">Add-on</p>
+<h2 style="margin: 12px 0 0; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; max-width: 780px">Show funders <span style="color: #AD6A46">where the work happened.</span></h2>
+<p style="margin: 18px 0 0; font-size: 18px; max-width: 640px">We turn your sites, photos and results into an interactive project map for your final report. Funders see the impact, not just the spreadsheet. Tap a site to try it.</p>
+<div class="pm-wrap">
+<div class="pm-map"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" aria-hidden="true">
+<rect width="600" height="400" fill="#E9DFC4"/>
+<g fill="none" stroke="#AEB89C" stroke-width="1" opacity=".75">
+<path d="M-10 70 C80 40 160 90 250 60 S430 20 610 55"/><path d="M-10 100 C90 70 170 120 260 92 S440 52 610 88"/>
+<path d="M-10 300 C70 280 150 320 240 300 S420 270 610 300"/><path d="M-10 330 C90 312 170 350 260 330 S430 300 610 332"/>
+<path d="M420 140 C470 120 540 150 560 200 S520 280 470 270 S400 210 420 140Z"/><path d="M440 160 C475 148 525 170 538 205 S510 258 474 250 S425 205 440 160Z"/>
+<path d="M60 140 C100 120 150 140 150 180 S110 230 80 220 S40 170 60 140Z"/>
+</g>
+<path d="M-10 230 C60 210 110 250 170 235 C230 220 260 180 320 190 C380 200 410 245 480 240 C540 236 570 215 610 220 L610 262 C570 258 540 280 480 284 C405 290 380 244 320 236 C262 228 236 268 170 280 C108 292 60 254 -10 272Z" fill="#AEB89C"/>
+<path d="M-10 245 C60 228 110 266 170 252 C232 238 262 200 320 210 C380 220 410 262 480 260 C540 258 570 238 610 242" fill="none" stroke="#F6EDD7" stroke-width="1.5" stroke-dasharray="4 6" opacity=".9"/>
+<g fill="#364523" opacity=".85">
+<path d="M70 120 l6 14 h-12z"/><path d="M84 112 l7 16 h-14z"/><path d="M98 124 l6 13 h-12z"/>
+<path d="M470 120 l6 14 h-12z"/><path d="M486 110 l7 16 h-14z"/><path d="M500 122 l6 13 h-12z"/>
+<path d="M250 330 l6 14 h-12z"/><path d="M266 322 l7 16 h-14z"/>
+</g>
+<path d="M120 300 C180 290 220 260 300 270 C360 278 400 310 470 330" fill="none" stroke="#70501C" stroke-width="1.5" stroke-dasharray="2 5"/>
+<g transform="translate(500 62)" fill="none" stroke="#364523" stroke-width="1.2"><circle r="14"/><path d="M0 -10 L4 4 L0 1 L-4 4Z" fill="#364523"/></g>
+<text x="496" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="#364523">N</text>
+</svg><span style="position: absolute; left: 14px; bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #70501C; background: rgba(233,223,196,.85); padding: 3px 6px">Sample project map</span><button type="button" class="pm-pin" onClick="{{pmPick0}}" aria-label="Site 1" style="left: 8%; top: 18%; {{pmPinStyle0}}">1</button><button type="button" class="pm-pin" onClick="{{pmPick1}}" aria-label="Site 2" style="left: 31%; top: 52%; {{pmPinStyle1}}">2</button><button type="button" class="pm-pin" onClick="{{pmPick2}}" aria-label="Site 3" style="left: 55%; top: 36%; {{pmPinStyle2}}">3</button><button type="button" class="pm-pin" onClick="{{pmPick3}}" aria-label="Site 4" style="left: 80%; top: 43%; {{pmPinStyle3}}">4</button><button type="button" class="pm-pin" onClick="{{pmPick4}}" aria-label="Site 5" style="left: 70%; top: 78%; {{pmPinStyle4}}">5</button></div>
+<div class="pm-card">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #AD6A46">Site {{pmNum}} of 5</p>
+<p class="pm-title">{{pmTitle}}</p>
+<p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #70501C">{{pmDate}}</p>
+<p class="pm-stat">{{pmStat}}</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">{{pmNote}}</p>
+<div style="margin-top: auto; padding-top: 18px; display: flex; gap: 10px">
+<button type="button" class="pm-nav" onClick="{{pmPrev}}" aria-label="Previous site">←</button>
+<button type="button" class="pm-nav" onClick="{{pmNext}}" aria-label="Next site">→</button>
+</div>
+</div>
+</div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: baseline">
+<p style="margin: 0; font-size: 17px"><strong>Project map add-on: $450 CAD</strong> per report. Works with any package.</p>
+<p style="margin: 0; font-size: 15px; color: #70501C">Custom built in your brand colours. No ArcGIS or software licence needed. Your map uses your real sites, photos and numbers.</p>
+</div>
+</div>
+</section>
+
 <!-- PACKAGES (sage) -->
 <section id="packages" class="stories-bg" style="background-color: #AEB89C; color: #272726">
 <div style="max-width: 1100px; margin: 0 auto; padding: 88px 24px clamp(150px, 14vw, 200px)">
@@ -555,7 +667,7 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { q1: '', q2: '', q3: '', q4: '', subscribed: false, tick: 0, story: 0, member: 0, tl: 0, tlAuto: true, menuOpen: false };
+    this.state = { q1: '', q2: '', q3: '', q4: '', subscribed: false, tick: 0, story: 0, member: 0, tl: 0, tlAuto: true, menuOpen: false, pm: 0 };
   }
   componentDidMount() {
     this.timer = setInterval(() => this.setState({ tick: this.state.tick + 1 }), 1800);
@@ -646,7 +758,19 @@ class Component extends DCLogic {
       pick: () => this.setState({ tl: i, tlAuto: false })
     }));
     const tlFill = ti === 0 ? '15px' : 'calc(' + ti + ' * (100% - 80px) / 3 + ' + (ti * 40 + 15) + 'px)';
+    const PM = [
+      { t: 'Riverbank planting', d: 'April 2026', st: '120 native shrubs', n: 'Volunteers restored 300 metres of riverbank with native willow and dogwood.' },
+      { t: 'Community workshop', d: 'May 2026', st: '35 people trained', n: 'A hands-on session on identifying invasive plants, with take-home workbooks.' },
+      { t: 'Trailhead signage', d: 'June 2026', st: '4 signs installed', n: 'Interpretive signs and a safety map at the main trail entrance.' },
+      { t: 'Monitoring point', d: 'July 2026', st: '86% survival rate', n: 'Summer check-in on the spring planting, with photos for the funder.' },
+      { t: 'Celebration day', d: 'September 2026', st: '140 visitors', n: 'A guided walk to share the results with the community and partners.' }
+    ];
+    const pmI = (this.state.pm || 0) % PM.length, pmR = PM[pmI];
+    const pmVals = { pmNum: pmI + 1, pmTitle: pmR.t, pmDate: pmR.d, pmStat: pmR.st, pmNote: pmR.n,
+      pmPrev: () => this.setState({ pm: (pmI + PM.length - 1) % PM.length }), pmNext: () => this.setState({ pm: (pmI + 1) % PM.length }) };
+    PM.forEach((_, k) => { pmVals['pmPick' + k] = () => this.setState({ pm: k }); pmVals['pmPinStyle' + k] = k === pmI ? 'background: #F29F1C; color: #272726' : 'background: #F6EDD7; color: #272726'; });
     return {
+      ...pmVals,
       menuOpen: s.menuOpen, menuExpanded: s.menuOpen ? 'true' : 'false',
       menuLabel: s.menuOpen ? 'Close' : 'Menu',
       menuIconPath: s.menuOpen ? 'M4 1 L18 13 M18 1 L4 13' : 'M0 1 H22 M0 7 H22 M0 13 H22',
