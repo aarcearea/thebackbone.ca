@@ -177,7 +177,7 @@ footer{font-size:16px}
 .logo img{display:block;width:clamp(170px,22vw,240px);height:auto}
 .grainwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}.grain{position:absolute;inset:-20%;opacity:.25;mix-blend-mode:overlay;animation:bb-grain 2.4s steps(6) infinite}@keyframes bb-grain{0%{transform:translate(0,0)}17%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-6%,1%)}67%{transform:translate(5%,4%)}83%{transform:translate(-2%,-3%)}100%{transform:translate(0,0)}}@media (prefers-reduced-motion: reduce){.grain{animation:none !important}}
 .lph{margin:0 0 2px}.lpx{margin:0 0 12px;font-size:15px;max-width:62ch}.lp small{white-space:nowrap}
-.rep{margin-top:22px;padding:18px;border:1.5px solid var(--forest);border-radius:12px;background:rgba(174,184,156,.18)}.rep .lab{margin-top:0}.rep p{margin:6px 0}.rep .row{margin:12px 0 8px}.rep input[type=email]{flex:1 1 220px;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;border:1.5px solid rgba(39,39,38,.35);border-radius:8px;background:#fffaf0;color:var(--char)}.rep .cons{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}.rep .cons input{margin-top:3px;flex:0 0 auto;width:18px;height:18px}.rep .cons a{color:inherit}.repmsg{font-weight:700;min-height:1em}.repnote{margin:22px 0 0;font-size:15px}.repmsg:empty{margin:0;min-height:0}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rep{margin-top:22px;padding:18px;border:1.5px solid var(--forest);border-radius:12px;background:rgba(174,184,156,.18)}.rep .lab{margin-top:0}.rep p{margin:6px 0}.rep .row{margin:12px 0 8px}.rep input[type=email]{flex:1 1 220px;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;border:1.5px solid rgba(39,39,38,.35);border-radius:8px;background:#fffaf0;color:var(--char)}.rep .cons{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}.rep .cons input{margin-top:3px;flex:0 0 auto;width:18px;height:18px}.rep .cons a{color:inherit}.repmsg{font-weight:700;min-height:1em}.repnote{margin:22px 0 0;font-size:15px}.qrep{margin:14px 0 4px;padding:10px 14px;border-left:3px solid var(--sun,#F29F1C);background:rgba(242,159,28,.12);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.qstar{color:#AD6A46}.qrep button{min-height:36px;padding:4px 12px;font-size:14px;margin-left:auto}.repmsg:empty{margin:0;min-height:0}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){#cards .cfilt{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cards .cfilt select{grid-column:1/-1}#cards .cfilt #side{grid-column:1/-1}#cards .cfilt button,#cards .cfilt select{font-size:15px;min-height:42px;padding:6px 12px;width:100%}#cards .csrc{grid-column:1/-1;margin-left:0;font-size:14px}#cards .cint{font-size:15px;margin:4px 0 12px}.card{min-height:340px}.face{padding:20px 20px 18px}}
 html{overflow-x:clip}
 </style>
@@ -240,6 +240,7 @@ html{overflow-x:clip}
   <h2>Self-quiz</h2>
   <p>Ten questions from the letters you've picked above. Read the definition and choose the term. Terms you missed before come back more often, and your score comes with study tips.</p>
   <div class="row qrow"><span class="lvlab mono">Level</span><div class="seg" id="qlvl" role="group" aria-label="Quiz level"></div><span class="sub qsrc" id="qsrc"></span><button id="qstart" type="button" class="on">Start a new quiz</button></div>
+  <p class="qrep" id="qrep"></p>
   <div id="qbox"></div>
   <div id="lprog" class="lpw"></div>
 </div></section>
@@ -372,7 +373,7 @@ let Q=[],qi=0,right=0,miss=[];
 S.stats=S.stats||{};S.miss=S.miss||{};
 const ALL=[...new Set(D.map(e=>e.L))].sort();
 const qpool=()=>D.filter(e=>S.letters.includes(e.L)&&!e.x);
-const qsrc=()=>{const L=S.letters.slice().sort();const t=L.length?(L.length>=24?'Letters: all':'Letters: '+L.join(', ')):'No letters picked';$('qsrc').textContent=t;$('csrc').textContent=t};
+const qsrc=()=>{const L=S.letters.slice().sort();const t=L.length?(L.length>=24?'Letters: all':'Letters: '+L.join(', ')):'No letters picked';$('qsrc').textContent=t;$('csrc').textContent=t;const all=ALL.every(x=>S.letters.includes(x));$('qrep').innerHTML=all?'<span><span class="qstar">✦</span> Free detailed report: finish a quiz on all letters and you can get your results by email.</span>':'<span><span class="qstar">✦</span> Want a free detailed report by email? Take the quiz on all letters.</span> <button type="button" id="qall">Switch to all letters</button>'};
 // Levels: easy = random wrong answers; medium = same topic; hard = look-alike terms, some questions flipped.
 S.level=S.level||'easy';
 const ALLQ=D.filter(e=>!e.x);
@@ -479,6 +480,7 @@ $('qbox').addEventListener('click',ev=>{
   $('qnext').focus();
 });
 $('qstart').onclick=qstart;
+document.addEventListener('click',ev=>{if(ev.target.id!=='qall')return;S.letters=[...ALL];save();tabs();build();qsrc();qstart();lprog();});
 $('qlvl').onclick=ev=>{const b=ev.target.closest('button[data-lv]');if(!b)return;S.level=b.dataset.lv;save();lvl();qstart()};
 lvl();
 
