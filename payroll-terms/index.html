@@ -114,7 +114,7 @@ button.on{background:var(--orange);color:var(--char);border-color:var(--orange)}
 .opts button.wrong{background:var(--clay);color:#fff;border-color:var(--clay)}
 .seg{display:inline-flex;border:1.5px solid var(--forest);border-radius:8px;overflow:hidden}.quiz .seg button{border:0;border-radius:0;margin:0;padding:8px 14px;background:transparent;color:var(--forest)}.quiz .seg button+button{border-left:1.5px solid var(--forest)}.quiz .seg button.on{background:var(--forest);color:var(--cream)}.lvlab{font-size:12px}.qrow{align-items:center}.qrow #qstart{margin-left:auto}.qsrc{margin-left:8px}
 .qt{font-family:"Bricolage Grotesque","DM Sans",sans-serif;font-size:clamp(24px,3vw,32px);font-weight:700}.opts.defs{grid-template-columns:1fr}.opts.defs button{text-align:left;font-size:15px;line-height:1.45}
-.fb{margin-top:12px;min-height:1.5em}#qnext{display:block;margin-left:auto}.fb p{margin:0 0 10px}
+.fb{margin-top:12px;min-height:1.5em}.fb:empty{margin:0;min-height:0}.q .opts>button:last-child{margin-bottom:0}#qnext{display:block;margin-left:auto}.fb p{margin:0 0 10px}
 .qhook{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--orange);padding:2px 0 2px 12px;max-width:68ch}.qhook .mono{font-size:11px;opacity:.7}
 .bar{height:8px;background:rgba(39,39,38,.15);border-radius:8px;margin:12px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--forest);transition:width .3s}
@@ -126,11 +126,11 @@ button.on{background:var(--orange);color:var(--char);border-color:var(--orange)}
 .chips small{font-weight:400;opacity:.75}
 .acts{margin-top:6px}
 .lpw{margin-top:28px}.lph{margin:0 0 10px}
-.lp{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;max-width:900px}
-.lp button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;min-height:0;font-size:13px}
+.lp{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-width:900px}
+.lp button{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 8px;padding:7px 10px;min-height:0;font-size:15px;text-align:left}.lp .m{grid-column:1/-1}.lp small{text-align:right}.lpn{font-size:14px;letter-spacing:.04em;margin:10px 0 0}
 .lp .m{display:block;width:100%;height:6px;background:rgba(127,127,127,.25);border-radius:3px;overflow:hidden}
 .lp .m i{display:block;height:100%;background:var(--ok)}.lp .md .m i{background:var(--hi)}.lp .lo .m i{background:var(--bad)}
-.lp small{font-size:10px;opacity:.8}.lp .none{opacity:.6}
+.lp small{font-size:13px;opacity:.85}.lp .none{opacity:.6}
 button.link{background:none;border:0;padding:0;margin-top:12px;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;color:inherit}
 
 .foot{background:var(--forest);color:rgba(246,237,215,.82)}
@@ -178,6 +178,7 @@ footer{font-size:16px}
 .grainwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}.grain{position:absolute;inset:-20%;opacity:.25;mix-blend-mode:overlay;animation:bb-grain 2.4s steps(6) infinite}@keyframes bb-grain{0%{transform:translate(0,0)}17%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-6%,1%)}67%{transform:translate(5%,4%)}83%{transform:translate(-2%,-3%)}100%{transform:translate(0,0)}}@media (prefers-reduced-motion: reduce){.grain{animation:none !important}}
 .lph{margin:0 0 2px}.lpx{margin:0 0 12px;font-size:15px;max-width:62ch}.lp small{white-space:nowrap}
 .rep{margin-top:22px;padding:18px;border:1.5px solid var(--forest);border-radius:12px;background:rgba(174,184,156,.18)}.rep .lab{margin-top:0}.rep p{margin:6px 0}.rep .row{margin:12px 0 8px}.rep input[type=email]{flex:1 1 220px;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;border:1.5px solid rgba(39,39,38,.35);border-radius:8px;background:#fffaf0;color:var(--char)}.rep .cons{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}.rep .cons input{margin-top:3px;flex:0 0 auto;width:18px;height:18px}.rep .cons a{color:inherit}.repmsg{font-weight:700;min-height:1em}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){#cards .cfilt{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cards .cfilt select{grid-column:1/-1}#cards .cfilt #side{grid-column:1/-1}#cards .cfilt button,#cards .cfilt select{font-size:15px;min-height:42px;padding:6px 12px;width:100%}#cards .csrc{grid-column:1/-1;margin-left:0;font-size:14px}#cards .cint{font-size:15px;margin:4px 0 12px}.card{min-height:340px}.face{padding:20px 20px 18px}}
 </style>
 <script>window.G={d:[],add(L,a){for(const e of a){e.L=L;this.d.push(e)}}}</script>
 <script src="letters/a.js"></script>
@@ -252,7 +253,7 @@ footer{font-size:16px}
     <button id="side" type="button">Show definition first</button>
     <span class="sub csrc" id="csrc"></span>
   </div>
-  <p>Flip a card to see the plain-language definition and a memory hook. Mark it "Got it" or keep practising.</p>
+  <p class="cint">Flip a card to see the plain-language definition and a memory hook. Mark it "Got it" or keep practising.</p>
   <div class="deck">
     <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard, press Enter or Space to flip">
       <div class="inner"><div class="face front" id="front"></div><div class="face back" id="back"></div></div>
@@ -416,9 +417,11 @@ const acts=(ls,study,quiz)=>`<div class="row acts"><button type="button" data-ac
 const chips=ls=>ls.map(L=>`<span class="ch">${L}${acc(L)!==null?` <small>${pct(L)}</small>`:''}</span>`).join('');
 function lprog(){
   const t=ALL.filter(L=>S.stats[L]);
-  $('lprog').innerHTML=`<p class="lph">Your score for each letter</p><p class="sub lpx">Terms are grouped by their first letter. The bar shows how many you got right in that group${t.length?'':' (you haven\'t taken a quiz yet)'}. Tap a letter to practise just those terms. Saved only in this browser.</p><div class="lp">${ALL.map(L=>{const a=acc(L);
-    const c=a===null?'none':a>=.8?'hi':a>=.6?'md':'lo';
-    return `<button type="button" class="${c}" data-act="quiz" data-ls="${L}" title="${a===null?'Terms starting with '+L+': not quizzed yet':'Terms starting with '+L+': '+S.stats[L].r+' of '+S.stats[L].n+' right'}"><b>${L}</b><span class="m"><i style="width:${a===null?0:Math.round(a*100)}%"></i></span><small>${a===null?'not yet':pct(L)}</small></button>`}).join('')}</div>${t.length?'<button type="button" class="link" data-act="reset">Clear quiz history</button>':''}`}
+  if(!t.length){$('lprog').innerHTML=`<p class="lph">Your score for each letter</p><p class="sub lpx">After your first quiz, you'll see how you did on each letter here (terms are grouped by their first letter). Saved only in this browser.</p>`;return}
+  const rest=ALL.filter(L=>!S.stats[L]);
+  $('lprog').innerHTML=`<p class="lph">Your score for each letter</p><p class="sub lpx">Terms are grouped by their first letter. The bar shows how many you got right in that group. Tap a letter to practise just those terms. Saved only in this browser.</p><div class="lp">${t.map(L=>{const a=acc(L);
+    const c=a>=.8?'hi':a>=.6?'md':'lo';
+    return `<button type="button" class="${c}" data-act="quiz" data-ls="${L}" title="Terms starting with ${L}: ${S.stats[L].r} of ${S.stats[L].n} right"><b>${L}</b><small>${pct(L)}</small><span class="m"><i style="width:${Math.round(a*100)}%"></i></span></button>`}).join('')}</div>${rest.length?`<p class="sub lpn">Not quizzed yet: ${rest.join(' ')}</p>`:''}<button type="button" class="link" data-act="reset">Clear quiz history</button>`}
 const REPF=`<form class="rep" id="repf" novalidate><p class="lab">Want a detailed report?</p><p>We'll email you your score for each letter, every term you've missed with its definition and memory hook, and a short study plan.</p><div class="row"><label class="vh" for="repe">Email</label><input type="email" id="repe" autocomplete="email" placeholder="you@example.com" required><button type="submit" class="on">Email me my report</button></div><label class="cons"><input type="checkbox" id="repc"> Yes, send me my report and occasional payroll tips and CRA deadline reminders from The Backbone. I can unsubscribe anytime. <a href="https://thebackbone.ca/privacy.html" target="_blank" rel="noopener">Privacy policy</a></label><input type="text" id="reph" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><p class="repmsg" id="repmsg" role="status"></p></form>`;
 const ML='https://assets.mailerlite.com/jsonp/2865403/forms/206726562016397236/subscribe',REPURL='https://thebackbone.ca/payroll-terms/report.html';
 function replink(){
