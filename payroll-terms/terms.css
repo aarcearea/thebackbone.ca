@@ -32,7 +32,7 @@ footer{font-size:16px}
 @media(prefers-reduced-motion:reduce){.inner,.bar i{transition:none}}
 .hint{display:inline-flex;align-items:center;gap:8px;margin-top:auto;align-self:flex-start;padding:8px 14px;border-radius:999px;border:1.5px solid currentColor;font-size:15px;opacity:.9}
 .flipb{display:inline-flex;align-items:center;gap:8px}
-.hills{display:block;width:calc(100% + 2*max(5vw,16px));max-width:none;height:auto;margin:clamp(28px,4vw,56px) calc(-1*max(5vw,16px)) 0}
+.hills{display:block;width:calc(100% + 2*max(5vw,16px));max-width:none;height:clamp(68px,10vw,156px);object-fit:fill;margin:clamp(28px,4vw,56px) calc(-1*max(5vw,16px)) 0}
 .foot{padding-bottom:0}
 .hero{padding-top:clamp(28px,4vw,56px)}
 .logo{display:inline-block;margin-bottom:clamp(20px,3vw,36px)}
