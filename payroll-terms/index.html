@@ -175,6 +175,9 @@ footer{font-size:16px}
 .hero{padding-top:clamp(28px,4vw,56px)}
 .logo{display:inline-block;margin-bottom:clamp(20px,3vw,36px)}
 .logo img{display:block;width:clamp(170px,22vw,240px);height:auto}
+.grainwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}.grain{position:absolute;inset:-20%;opacity:.25;mix-blend-mode:overlay;animation:bb-grain 2.4s steps(6) infinite}@keyframes bb-grain{0%{transform:translate(0,0)}17%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-6%,1%)}67%{transform:translate(5%,4%)}83%{transform:translate(-2%,-3%)}100%{transform:translate(0,0)}}@media (prefers-reduced-motion: reduce){.grain{animation:none !important}}
+.lph{margin:0 0 2px}.lpx{margin:0 0 12px;font-size:15px;max-width:62ch}.lp small{white-space:nowrap}
+.rep{margin-top:22px;padding:18px;border:1.5px solid var(--forest);border-radius:12px;background:rgba(174,184,156,.18)}.rep .lab{margin-top:0}.rep p{margin:6px 0}.rep .row{margin:12px 0 8px}.rep input[type=email]{flex:1 1 220px;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;border:1.5px solid rgba(39,39,38,.35);border-radius:8px;background:#fffaf0;color:var(--char)}.rep .cons{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}.rep .cons input{margin-top:3px;flex:0 0 auto;width:18px;height:18px}.rep .cons a{color:inherit}.repmsg{font-weight:700;min-height:1em}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <script>window.G={d:[],add(L,a){for(const e of a){e.L=L;this.d.push(e)}}}</script>
 <script src="letters/a.js"></script>
@@ -204,6 +207,7 @@ footer{font-size:16px}
 <script src="letters/extra.js"></script>
 </head>
 <body id="page-top">
+<div class="grainwrap" aria-hidden="true"><div class="grain"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="bbgrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#bbgrain)"></rect></svg></div></div>
 <header class="topbar"><div class="tb-in">
   <a class="tb-logo navlink" href="https://thebackbone.ca/"><img src="images/the-backbone-logo-mark.png" alt="" width="34" height="33"><span class="wordmark">the<span style="color:#AEB89C">backbone</span>.ca</span></a>
   <button class="tb-menu" type="button" aria-expanded="false" aria-controls="tbnav"><svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#F6EDD7" stroke-width="1.5"><path d="M0 1h22M0 7h22M0 13h22"/></svg>Menu</button>
@@ -412,9 +416,29 @@ const acts=(ls,study,quiz)=>`<div class="row acts"><button type="button" data-ac
 const chips=ls=>ls.map(L=>`<span class="ch">${L}${acc(L)!==null?` <small>${pct(L)}</small>`:''}</span>`).join('');
 function lprog(){
   const t=ALL.filter(L=>S.stats[L]);
-  $('lprog').innerHTML=`<p class="lph">Your accuracy by letter <span class="sub">(all quizzes in this browser${t.length?'':'; none yet'}). Tap a letter to quiz only that letter.</span></p><div class="lp">${ALL.map(L=>{const a=acc(L);
+  $('lprog').innerHTML=`<p class="lph">Your score for each letter</p><p class="sub lpx">Terms are grouped by their first letter. The bar shows how many you got right in that group${t.length?'':' (you haven\'t taken a quiz yet)'}. Tap a letter to practise just those terms. Saved only in this browser.</p><div class="lp">${ALL.map(L=>{const a=acc(L);
     const c=a===null?'none':a>=.8?'hi':a>=.6?'md':'lo';
-    return `<button type="button" class="${c}" data-act="quiz" data-ls="${L}" title="${a===null?L+': not quizzed yet':L+': '+S.stats[L].r+' of '+S.stats[L].n+' right'}"><b>${L}</b><span class="m"><i style="width:${a===null?0:Math.round(a*100)}%"></i></span><small>${a===null?'new':pct(L)}</small></button>`}).join('')}</div>${t.length?'<button type="button" class="link" data-act="reset">Clear quiz history</button>':''}`}
+    return `<button type="button" class="${c}" data-act="quiz" data-ls="${L}" title="${a===null?'Terms starting with '+L+': not quizzed yet':'Terms starting with '+L+': '+S.stats[L].r+' of '+S.stats[L].n+' right'}"><b>${L}</b><span class="m"><i style="width:${a===null?0:Math.round(a*100)}%"></i></span><small>${a===null?'not yet':pct(L)}</small></button>`}).join('')}</div>${t.length?'<button type="button" class="link" data-act="reset">Clear quiz history</button>':''}`}
+const REPF=`<form class="rep" id="repf" novalidate><p class="lab">Want a detailed report?</p><p>We'll email you your score for each letter, every term you've missed with its definition and memory hook, and a short study plan.</p><div class="row"><label class="vh" for="repe">Email</label><input type="email" id="repe" autocomplete="email" placeholder="you@example.com" required><button type="submit" class="on">Email me my report</button></div><label class="cons"><input type="checkbox" id="repc"> Yes, send me my report and occasional payroll tips and CRA deadline reminders from The Backbone. I can unsubscribe anytime. <a href="https://thebackbone.ca/privacy.html" target="_blank" rel="noopener">Privacy policy</a></label><input type="text" id="reph" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><p class="repmsg" id="repmsg" role="status"></p></form>`;
+const ML='https://assets.mailerlite.com/jsonp/2865403/forms/206726562016397236/subscribe',REPURL='https://thebackbone.ca/payroll-terms/report.html';
+function replink(){
+  const st=ALL.filter(L=>S.stats[L]&&S.stats[L].n).map(L=>L+S.stats[L].r+'.'+S.stats[L].n).join('~');
+  const bySlug=Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).map(([k])=>D.find(e=>id(e)===k)).filter(Boolean).slice(0,15).map(e=>e.slug);
+  const q=new URLSearchParams({s:st,m:bySlug.join(','),r:right+'.'+Q.length,lv:S.level[0],d:new Date().toISOString().slice(0,10)});
+  return REPURL+'?'+q.toString()}
+document.addEventListener('submit',ev=>{
+  if(ev.target.id!=='repf')return;ev.preventDefault();
+  const em=$('repe').value.trim(),msg=$('repmsg'),btn=ev.target.querySelector('button');
+  if($('reph').value)return;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter a valid email address.';$('repe').focus();return}
+  if(!$('repc').checked){msg.textContent='Please tick the box so we can email you.';return}
+  btn.disabled=true;msg.textContent='Sending…';
+  const cb='mlcb'+Date.now(),sc=document.createElement('script');let done=false;
+  const end=ok=>{if(done)return;done=true;delete window[cb];sc.remove();btn.disabled=false;
+    msg.textContent=ok?'Done! Check your inbox in a minute or two (and your spam folder, just in case).':'Sorry, that didn\'t go through. Please try again in a moment.';if(ok)ev.target.querySelector('.row').remove()};
+  window[cb]=r=>end(!!(r&&r.success));
+  sc.src=ML+'?'+new URLSearchParams({'fields[email]':em,'fields[report_link]':replink(),'ml-submit':'1',anticsrf:'true',callback:cb});
+  sc.onerror=()=>end(false);setTimeout(()=>end(false),15000);document.body.appendChild(sc)});
 function qshow(){
   if(qi>=Q.length){
     const s10=Math.round(right/Q.length*10),b=BANDS.find(x=>s10>=x[0]);
@@ -423,7 +447,7 @@ function qshow(){
     if(w.length)tip+=`<p class="lab">Review harder</p><div class="chips">${chips(w)}</div>`+acts(w.join(','),'Study these cards','Quiz me on these');
     if(s10>=7&&fresh.length)tip+=`<p class="lab">Next to learn</p><div class="chips">${chips(fresh)}</div>`+acts([...new Set([...S.letters,...fresh])].join(','),'Add them to my cards','Add them and quiz me');
     if(s10<4&&!w.length)tip+=acts(S.letters.slice().sort().slice(0,2).join(','),'Study fewer letters','Quiz fewer letters');
-    $('qbox').innerHTML=`<div class="q"><div class="score">${right}/${Q.length}</div><p class="bt">${b[1]}</p><p>${b[2]}</p>${tip}${miss.length?`<p class="lab">Terms you missed</p><ul class="miss">${miss.map(e=>`<li><b>${esc(e.t)}</b>: ${esc(e.d)}</li>`).join('')}</ul>`:''}<p class="qpromo">Studying payroll for work? <a href="https://thebackbone.ca/#services">The Backbone</a> can run your payroll, remittances and T4s for you.</p></div>`;lprog();if(right===Q.length)party(document.querySelector('.score'),70);return}
+    $('qbox').innerHTML=`<div class="q"><div class="score">${right}/${Q.length}</div><p class="bt">${b[1]}</p><p>${b[2]}</p>${tip}${miss.length?`<p class="lab">Terms you missed</p><ul class="miss">${miss.map(e=>`<li><b>${esc(e.t)}</b>: ${esc(e.d)}</li>`).join('')}</ul>`:''}${REPF}<p class="qpromo">Studying payroll for work? <a href="https://thebackbone.ca/#services">The Backbone</a> can run your payroll, remittances and T4s for you.</p></div>`;lprog();if(right===Q.length)party(document.querySelector('.score'),70);return}
   const {e,o,flip}=Q[qi],lv=S.level[0].toUpperCase()+S.level.slice(1);
   $('qbox').innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q"><p class="sub">Question ${qi+1} of ${Q.length} · ${lv}</p>${flip?`<p class="sub">Which definition matches this term?</p><p class="qd qt">${esc(e.t)}</p>`:`<p class="qd">${mask(e)}</p>`}<div class="opts${flip?' defs':''}">${o.map((x,k)=>`<button type="button" id="qo${k}" data-k="${k}">${flip?mask(x):esc(x.t)}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
 }
@@ -455,7 +479,7 @@ lvl();
 
 // Deep links from term pages: ?l=A&t=term-slug
 {const q=new URLSearchParams(location.search),l=q.get('l'),t=q.get('t');
- if(l&&D.some(e=>e.L===l)){S.letters=[l];if(t){S.topic='';S.hide=false}}
+ const ls=(l||'').split(',').filter(x=>D.some(e=>e.L===x));if(ls.length){S.letters=ls;if(t){S.topic='';S.hide=false}}
  var DEEP=t;}
 const slugf=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 {const used={};for(const e of D){let s=slugf(e.t);if(s==='index')s='index-term';if(used[s])s+='-'+e.L.toLowerCase()+(++used[s]);else used[s]=1;e.slug=s}}
