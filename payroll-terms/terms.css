@@ -84,3 +84,5 @@ main h2[id]{scroll-margin-top:16px}
 .plan{padding-left:22px}.plan li{margin:0 0 10px}.plan a{color:var(--forest);font-weight:700}
 .rmiss{list-style:none;padding:0;display:grid;gap:12px}.rmiss li{background:#fffaf0;border:1px solid rgba(39,39,38,.15);border-left:4px solid var(--orange);border-radius:10px;padding:14px 18px}.rmiss h3{margin:0 0 6px;font-size:19px}.rmiss h3 a{color:var(--char)}.rmiss p{margin:4px 0}.rmiss .hook{font-size:15px;color:var(--mute)}.rmiss .hook .mono{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-right:6px}
 @media(max-width:560px){.rrow{grid-template-columns:24px 1fr auto}.rlab{display:none}}
+
+html{overflow-x:clip}
