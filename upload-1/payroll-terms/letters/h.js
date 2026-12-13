@@ -1,0 +1,13 @@
+G.add("H",[
+{"t":"Harmonized sales tax (HST)","c":"tax","d":"A single sales tax that combines the GST with the provincial sales tax in participating provinces. It applies to the same goods and services as the GST.","h":"PST + GST <b>combined</b>."},
+{"t":"Health and Post-Secondary Education Tax","c":"tax","x":1,"d":"See the Newfoundland and Labrador Health and Post-Secondary Education Tax.","h":"See <b>NL</b> (and Manitoba has one too)."},
+{"t":"Health Services Fund (HSF)","c":"tax","d":"A Québec employer contribution, paid to Revenu Québec by employers with an establishment in Québec and based on their total remuneration subject to it. Some employers can be exempt.","h":"Québec <b>employer-only</b> health contribution."},
+{"t":"Hiring credit for small business (HCSB)","c":"tax","d":"A former temporary federal credit of up to $1,000 against a small employer's EI premiums, based on how much its premiums grew from the year before.","h":"Up to <b>$1,000</b> off EI for growth.","n":"This was a temporary credit (around 2011 to 2015) and no longer applies."},
+{"t":"Home purchase loan","c":"tax","d":"A loan an employer gives an employee to buy a home for the employee or a relative, or to pay off another loan used to buy it.","h":"Low or no interest = <b>taxable benefit</b>.","r":"T4130 (CRA); IN-253-V (Revenu Québec)"},
+{"t":"Home-relocation loan","c":"tax","d":"A loan from an employer to an employee, or their spouse or common-law partner, who meets certain conditions when moving for work.","h":"A home loan <b>because of a move</b> for work.","r":"T4130 (CRA); IN-253-V (Revenu Québec)"},
+{"t":"Hourly employee","c":"pay","d":"An employee paid a set rate for each hour worked.","h":"Paid <b>per hour</b>."},
+{"t":"Housing or utilities – allowance","c":"tax","d":"Money an employer gives an employee for rent or utilities. It is generally taxable.","h":"Cash for rent or utilities: <b>taxable</b>.","r":"T4130 (CRA); IN-253-V (Revenu Québec)"},
+{"t":"Housing or utilities – benefit","c":"tax","d":"Housing an employer provides free or below market rent, or utilities it pays for, on behalf of an employee. These are generally taxable benefits.","h":"Free or cheap housing: <b>taxable</b>, measured against FMV.","r":"T4130 (CRA); IN-253-V (Revenu Québec)"},
+{"t":"Human Resources Management (HRM)","c":"hr","d":"Managing an organization's employees.","h":"Managing <b>people</b>."},
+{"t":"Human Resources Management System (HRMS)","aka":"Human Resources Information System (HRIS)","c":"hr","d":"Software for managing HR data, which often handles payroll and benefits too.","h":"HR <b>software</b>, often with payroll."}
+]);
