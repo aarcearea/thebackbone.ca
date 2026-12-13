@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Doto:wght@400..900&amp;display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#364523}
 h1,h2,h3,blockquote,.bricolage{font-family:'Bricolage Grotesque','DM Sans',sans-serif !important;font-weight:800 !important;font-optical-sizing:none;font-variation-settings:'opsz' 14;letter-spacing:-0.02em}
@@ -38,6 +38,9 @@ a{color:#AD6A46}a:hover{color:#70501C}
 .navmenu a{display:block;padding:11px 18px;color:#F6EDD7;text-decoration:none;font-family:'DM Sans',system-ui,sans-serif;font-size:15px;letter-spacing:0;text-transform:none}
 .navmenu a:hover{color:#F29F1C}
 .navlink:hover{color:#F29F1C !important}
+.ft-out{transition:background .15s ease,color .15s ease}.ft-out:hover{background:#364523 !important;color:#F6EDD7 !important}
+.ft-vis .ft-c2,.ft-vis .ft-c3,.ft-vis .ft-badge{transition:transform .35s ease}.ft-vis:hover .ft-c2{transform:rotate(-1deg) translateY(-6px) !important}.ft-vis:hover .ft-c3{transform:rotate(7deg) !important}
+@media (max-width: 760px){.ft-hero > div:nth-child(2){padding:72px 24px 64px !important}.ft-vis{height:300px !important}.ft-kit{display:none}}
 .brk{position:relative;transition:background .15s ease}
 .brk:hover{background:#F29F1C !important}
 .c{position:absolute;width:12px;height:12px;border-color:#272726;border-style:solid;border-width:0}
@@ -153,32 +156,58 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 </header>
 
 
-<section style="background: #364523; color: #F6EDD7">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 24px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Free tools &amp; guides</p>
-<h1 style="margin: 14px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 500">Answers first. <em style="color: #F29F1C">No sales pitch.</em></h1>
+<section class="hero-bg ft-hero" style="background-color: #364523; color: #F6EDD7; position: relative; box-shadow: inset 0 0 180px 40px rgba(0,0,0,0.5); overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(30,38,20,0.6)"></div>
+<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 120px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 28px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Free tools &amp; guides</p>
+<h1 style="margin: 0; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; font-size: clamp(46px, 6.6vw, 92px); line-height: 1.04; letter-spacing: -0.02em; color: #F6EDD7">Answers <span class="word ft-word" style="font-family: 'Doto', monospace; font-weight: 900; color: #F29F1C; letter-spacing: 0; --glow: rgba(242,159,28,0.16); text-shadow: 0 0 10px rgba(242,159,28,0.22)">first.</span><br><span style="color: #AEB89C">No sales pitch.</span></h1>
+<p style="margin: 32px 0 0; font-size: clamp(19px, 1.9vw, 23px); line-height: 1.55; color: rgba(246,237,215,0.82); max-width: 620px">Free study tools and plain-language guides for payroll and bookkeeping in Canada. Use them as often as you like, <strong style="color: #F6EDD7; font-weight: 600">no sign-up needed</strong>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; align-items: center">
+<a class="brk cta" href="payroll-terms/index.html#quiz" style="white-space: nowrap; background: #F6EDD7; color: #272726; padding: 22px 40px; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; min-height: 44px; box-sizing: border-box; display: inline-block"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>Take the payroll quiz →</a>
+<a class="ghost" href="#payroll-terms" style="white-space: nowrap; border: 1px solid rgba(246,237,215,0.4); color: #F6EDD7; padding: 20px 26px; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; min-height: 44px; box-sizing: border-box; display: inline-block">See all tools</a>
+</div>
+</div>
+<div class="ft-kit" style="flex: 1 1 320px; min-width: 0; align-self: flex-end; border: 1px solid rgba(246,237,215,0.22); background: #364523; padding: 18px 22px 8px">
+<p style="margin: 0 0 6px; display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F29F1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="17" rx="1.5"></rect><path d="M7 4V2.5h14V18h-4"></path><path d="M6.5 9h7M6.5 13h7M6.5 17h4"></path></svg>In the toolkit</p>
+<ul style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">477</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Payroll terms in plain language</span></li>
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">3</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Quiz levels, easy to hard</span></li>
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">A–Z</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Flashcards and a full glossary</span></li>
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">$0</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Free, no account needed</span></li>
+</ul>
+</div>
 </div>
 </section>
 
+<div style="position: relative; background: #F6EDD7; color: #272726; overflow: hidden; border-bottom: 1.5px solid #272726">
+<div class="marquee" style="display: flex; width: max-content; padding: 16px 0; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">
+<div style="display: flex; flex: 0 0 auto; gap: 28px; padding-right: 28px; align-items: center"><span>CPP</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>EI</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>T4 slips</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Record of Employment</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Source deductions</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Vacation pay</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Taxable benefits</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Remittances</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>TD1 forms</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Statutory holidays</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Pensionable earnings</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Year-end</span><span aria-hidden="true" style="color: #AD6A46">✦</span></div>
+<div aria-hidden="true" style="display: flex; flex: 0 0 auto; gap: 28px; padding-right: 28px; align-items: center"><span>CPP</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>EI</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>T4 slips</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Record of Employment</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Source deductions</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Vacation pay</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Taxable benefits</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Remittances</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>TD1 forms</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Statutory holidays</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Pensionable earnings</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Year-end</span><span aria-hidden="true" style="color: #AD6A46">✦</span></div>
+</div>
+</div>
 
-<section id="payroll-terms" style="background: #364523; color: #F6EDD7;">
-<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Tools</p>
-<h2 style="margin: 18px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -0.015em; font-weight: 500">Free <em style="color: #F29F1C">tools</em></h2>
-<div style="margin-top: 56px; padding-top: 56px; border-top: 1px solid rgba(246,237,215,0.2); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 380px; min-width: 0">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Tool: Payroll terms</p>
-<h2 style="margin: 18px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -0.015em; font-weight: 500">Canadian payroll terms, <em style="color: #F29F1C">A to Z</em></h2>
-<p style="margin: 22px 0 0; color: rgba(246,237,215,0.82)">Free flashcards, a self-quiz with three levels, and a plain-language glossary of 477 terms: CPP, EI, T4s, ROEs, source deductions and more.</p>
-<p style="margin: 16px 0 0; font-size: 15px; color: rgba(246,237,215,0.7)">Study for a payroll course, or look up a term when you need it.</p>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; background: #F6EDD7; color: #272726; padding: 30px; display: flex; flex-direction: column; gap: 18px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #70501C">Pick a way in</span>
-<a href="payroll-terms/index.html#quiz" style="display: block; padding: 16px 18px; background: #364523; color: #F6EDD7; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Take the quiz →</a>
-<a href="payroll-terms/index.html#cards" style="display: block; padding: 16px 18px; border: 1px solid #364523; color: #364523; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Study the flashcards →</a>
-<a href="payroll-terms/terms/index.html" style="display: block; padding: 16px 18px; border: 1px solid #364523; color: #364523; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Browse the glossary →</a>
+<section id="payroll-terms" style="background: #AEB89C; color: #272726">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(80px, 9vw, 112px) 24px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #364523">001&nbsp;&nbsp;&nbsp;Study tool</p>
+<h2 style="margin: 14px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.06; letter-spacing: -0.015em; font-weight: 500; color: #272726">Canadian payroll terms, <em style="font-style: normal; color: #364523; background: linear-gradient(transparent 62%, rgba(242,159,28,0.55) 62%)">A to Z</em></h2>
+<p style="margin: 22px 0 0; font-size: 19px; line-height: 1.55; color: #272726; max-width: 540px">Flashcards, a self-quiz with three levels, and a plain-language glossary of 477 terms: CPP, EI, T4s, ROEs, source deductions and more. Study for a payroll course, or look up a term when you need it.</p>
+<div style="margin-top: 34px; display: flex; flex-direction: column; gap: 12px; max-width: 420px">
+<a class="brk" href="payroll-terms/index.html#quiz" style="display: block; padding: 18px 22px; background: #364523; color: #F6EDD7; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Take the quiz →</a>
+<a class="ft-out" href="payroll-terms/index.html#cards" style="display: block; padding: 16px 22px; border: 1.5px solid #364523; color: #272726; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Study the flashcards →</a>
+<a class="ft-out" href="payroll-terms/terms/index.html" style="display: block; padding: 16px 22px; border: 1.5px solid #364523; color: #272726; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Browse the glossary →</a>
 </div>
 </div>
+<a class="ft-vis" href="payroll-terms/index.html#cards" aria-label="Open the payroll flashcards" style="flex: 1 1 380px; min-width: 0; position: relative; display: block; height: 380px; text-decoration: none; color: #272726">
+<span aria-hidden="true" class="ft-c3" style="position: absolute; left: 14%; right: 4%; top: 6%; height: 74%; background: #364523; border-radius: 14px; transform: rotate(5deg); box-shadow: 0 18px 30px -20px rgba(0,0,0,.6)"></span>
+<span aria-hidden="true" class="ft-c2" style="position: absolute; left: 4%; right: 10%; top: 12%; height: 74%; background: #F6EDD7; border: 1.5px solid #272726; border-radius: 14px; transform: rotate(-3deg); box-shadow: 0 22px 34px -22px rgba(0,0,0,.6); display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px">
+<span style="align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #70501C; border: 1px solid #70501C; border-radius: 99px; padding: 4px 10px">Payroll process</span>
+<span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 3vw, 38px); line-height: 1.08; letter-spacing: -0.02em">Record of Employment (ROE)</span>
+<span style="display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #364523"><span>↻ See definition</span></span>
+</span>
+<span aria-hidden="true" class="ft-badge" style="position: absolute; right: 0; bottom: 4%; background: #F29F1C; color: #272726; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 16px; border: 1.5px solid #272726; transform: rotate(4deg); box-shadow: 4px 4px 0 #272726">✦ Correct · 9/10</span>
+</a>
 </div>
 </section>
 
@@ -243,7 +272,7 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 <template id="tpl">
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Doto:wght@400..900&amp;display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#364523}
 h1,h2,h3,blockquote,.bricolage{font-family:'Bricolage Grotesque','DM Sans',sans-serif !important;font-weight:800 !important;font-optical-sizing:none;font-variation-settings:'opsz' 14;letter-spacing:-0.02em}
@@ -262,6 +291,9 @@ a{color:#AD6A46}a:hover{color:#70501C}
 .navmenu a{display:block;padding:11px 18px;color:#F6EDD7;text-decoration:none;font-family:'DM Sans',system-ui,sans-serif;font-size:15px;letter-spacing:0;text-transform:none}
 .navmenu a:hover{color:#F29F1C}
 .navlink:hover{color:#F29F1C !important}
+.ft-out{transition:background .15s ease,color .15s ease}.ft-out:hover{background:#364523 !important;color:#F6EDD7 !important}
+.ft-vis .ft-c2,.ft-vis .ft-c3,.ft-vis .ft-badge{transition:transform .35s ease}.ft-vis:hover .ft-c2{transform:rotate(-1deg) translateY(-6px) !important}.ft-vis:hover .ft-c3{transform:rotate(7deg) !important}
+@media (max-width: 760px){.ft-hero > div:nth-child(2){padding:72px 24px 64px !important}.ft-vis{height:300px !important}.ft-kit{display:none}}
 .brk{position:relative;transition:background .15s ease}
 .brk:hover{background:#F29F1C !important}
 .c{position:absolute;width:12px;height:12px;border-color:#272726;border-style:solid;border-width:0}
@@ -390,36 +422,61 @@ input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{o
 </header>
 
 <!-- TOOLS INTRO -->
-<section style="background: #364523; color: #F6EDD7">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 24px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Free tools &amp; guides</p>
-<h1 style="margin: 14px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 500">Answers first. <em style="color: #F29F1C">No sales pitch.</em></h1>
+<section class="hero-bg ft-hero" style="background-color: #364523; color: #F6EDD7; position: relative; box-shadow: inset 0 0 180px 40px rgba(0,0,0,0.5); overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(30,38,20,0.6)"></div>
+<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 120px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 28px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Free tools &amp; guides</p>
+<h1 style="margin: 0; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; font-size: clamp(46px, 6.6vw, 92px); line-height: 1.04; letter-spacing: -0.02em; color: #F6EDD7">Answers <span class="word ft-word" style="font-family: 'Doto', monospace; font-weight: 900; color: #F29F1C; letter-spacing: 0; --glow: rgba(242,159,28,0.16); text-shadow: 0 0 10px rgba(242,159,28,0.22)">first.</span><br><span style="color: #AEB89C">No sales pitch.</span></h1>
+<p style="margin: 32px 0 0; font-size: clamp(19px, 1.9vw, 23px); line-height: 1.55; color: rgba(246,237,215,0.82); max-width: 620px">Free study tools and plain-language guides for payroll and bookkeeping in Canada. Use them as often as you like, <strong style="color: #F6EDD7; font-weight: 600">no sign-up needed</strong>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; align-items: center">
+<a class="brk cta" href="payroll-terms/index.html#quiz" style="white-space: nowrap; background: #F6EDD7; color: #272726; padding: 22px 40px; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; min-height: 44px; box-sizing: border-box; display: inline-block"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>Take the payroll quiz →</a>
+<a class="ghost" href="#payroll-terms" style="white-space: nowrap; border: 1px solid rgba(246,237,215,0.4); color: #F6EDD7; padding: 20px 26px; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; min-height: 44px; box-sizing: border-box; display: inline-block">See all tools</a>
 </div>
-</section>
-
-<!-- PAYROLL TERMS (dark) -->
-<section id="payroll-terms" style="background: #364523; color: #F6EDD7;">
-<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Tools</p>
-<h2 style="margin: 18px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -0.015em; font-weight: 500">Free <em style="color: #F29F1C">tools</em></h2>
-<div style="margin-top: 56px; padding-top: 56px; border-top: 1px solid rgba(246,237,215,0.2); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 380px; min-width: 0">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C">Tool: Payroll terms</p>
-<h2 style="margin: 18px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -0.015em; font-weight: 500">Canadian payroll terms, <em style="color: #F29F1C">A to Z</em></h2>
-<p style="margin: 22px 0 0; color: rgba(246,237,215,0.82)">Free flashcards, a self-quiz with three levels, and a plain-language glossary of 477 terms: CPP, EI, T4s, ROEs, source deductions and more.</p>
-<p style="margin: 16px 0 0; font-size: 15px; color: rgba(246,237,215,0.7)">Study for a payroll course, or look up a term when you need it.</p>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; background: #F6EDD7; color: #272726; padding: 30px; display: flex; flex-direction: column; gap: 18px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #70501C">Pick a way in</span>
-<a href="payroll-terms/index.html#quiz" style="display: block; padding: 16px 18px; background: #364523; color: #F6EDD7; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Take the quiz →</a>
-<a href="payroll-terms/index.html#cards" style="display: block; padding: 16px 18px; border: 1px solid #364523; color: #364523; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Study the flashcards →</a>
-<a href="payroll-terms/terms/index.html" style="display: block; padding: 16px 18px; border: 1px solid #364523; color: #364523; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Browse the glossary →</a>
-</div>
+<div class="ft-kit" style="flex: 1 1 320px; min-width: 0; align-self: flex-end; border: 1px solid rgba(246,237,215,0.22); background: #364523; padding: 18px 22px 8px">
+<p style="margin: 0 0 6px; display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #AEB89C"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F29F1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="17" rx="1.5"></rect><path d="M7 4V2.5h14V18h-4"></path><path d="M6.5 9h7M6.5 13h7M6.5 17h4"></path></svg>In the toolkit</p>
+<ul style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">477</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Payroll terms in plain language</span></li>
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">3</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Quiz levels, easy to hard</span></li>
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">A–Z</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Flashcards and a full glossary</span></li>
+<li style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(246,237,215,0.14); align-items: baseline"><span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F29F1C">$0</span><span style="font-size: 15px; color: rgba(246,237,215,0.9)">Free, no account needed</span></li>
+</ul>
 </div>
 </div>
 </section>
 
-<!-- NEWS (light) -->
+<div style="position: relative; background: #F6EDD7; color: #272726; overflow: hidden; border-bottom: 1.5px solid #272726">
+<div class="marquee" style="display: flex; width: max-content; padding: 16px 0; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">
+<div style="display: flex; flex: 0 0 auto; gap: 28px; padding-right: 28px; align-items: center"><span>CPP</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>EI</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>T4 slips</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Record of Employment</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Source deductions</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Vacation pay</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Taxable benefits</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Remittances</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>TD1 forms</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Statutory holidays</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Pensionable earnings</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Year-end</span><span aria-hidden="true" style="color: #AD6A46">✦</span></div>
+<div aria-hidden="true" style="display: flex; flex: 0 0 auto; gap: 28px; padding-right: 28px; align-items: center"><span>CPP</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>EI</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>T4 slips</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Record of Employment</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Source deductions</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Vacation pay</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Taxable benefits</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Remittances</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>TD1 forms</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Statutory holidays</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Pensionable earnings</span><span aria-hidden="true" style="color: #AD6A46">✦</span><span>Year-end</span><span aria-hidden="true" style="color: #AD6A46">✦</span></div>
+</div>
+</div>
+
+<section id="payroll-terms" style="background: #AEB89C; color: #272726">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(80px, 9vw, 112px) 24px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #364523">001&nbsp;&nbsp;&nbsp;Study tool</p>
+<h2 style="margin: 14px 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.06; letter-spacing: -0.015em; font-weight: 500; color: #272726">Canadian payroll terms, <em style="font-style: normal; color: #364523; background: linear-gradient(transparent 62%, rgba(242,159,28,0.55) 62%)">A to Z</em></h2>
+<p style="margin: 22px 0 0; font-size: 19px; line-height: 1.55; color: #272726; max-width: 540px">Flashcards, a self-quiz with three levels, and a plain-language glossary of 477 terms: CPP, EI, T4s, ROEs, source deductions and more. Study for a payroll course, or look up a term when you need it.</p>
+<div style="margin-top: 34px; display: flex; flex-direction: column; gap: 12px; max-width: 420px">
+<a class="brk" href="payroll-terms/index.html#quiz" style="display: block; padding: 18px 22px; background: #364523; color: #F6EDD7; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Take the quiz →</a>
+<a class="ft-out" href="payroll-terms/index.html#cards" style="display: block; padding: 16px 22px; border: 1.5px solid #364523; color: #272726; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Study the flashcards →</a>
+<a class="ft-out" href="payroll-terms/terms/index.html" style="display: block; padding: 16px 22px; border: 1.5px solid #364523; color: #272726; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Browse the glossary →</a>
+</div>
+</div>
+<a class="ft-vis" href="payroll-terms/index.html#cards" aria-label="Open the payroll flashcards" style="flex: 1 1 380px; min-width: 0; position: relative; display: block; height: 380px; text-decoration: none; color: #272726">
+<span aria-hidden="true" class="ft-c3" style="position: absolute; left: 14%; right: 4%; top: 6%; height: 74%; background: #364523; border-radius: 14px; transform: rotate(5deg); box-shadow: 0 18px 30px -20px rgba(0,0,0,.6)"></span>
+<span aria-hidden="true" class="ft-c2" style="position: absolute; left: 4%; right: 10%; top: 12%; height: 74%; background: #F6EDD7; border: 1.5px solid #272726; border-radius: 14px; transform: rotate(-3deg); box-shadow: 0 22px 34px -22px rgba(0,0,0,.6); display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px">
+<span style="align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #70501C; border: 1px solid #70501C; border-radius: 99px; padding: 4px 10px">Payroll process</span>
+<span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 3vw, 38px); line-height: 1.08; letter-spacing: -0.02em">Record of Employment (ROE)</span>
+<span style="display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #364523"><span>↻ See definition</span></span>
+</span>
+<span aria-hidden="true" class="ft-badge" style="position: absolute; right: 0; bottom: 4%; background: #F29F1C; color: #272726; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 16px; border: 1.5px solid #272726; transform: rotate(4deg); box-shadow: 4px 4px 0 #272726">✦ Correct · 9/10</span>
+</a>
+</div>
+</section>
+
 <section id="news" style="background: #F6EDD7; color: #272726; border-top: none">
 <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
